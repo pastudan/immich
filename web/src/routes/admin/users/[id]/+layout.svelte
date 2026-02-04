@@ -35,6 +35,7 @@
     mdiDevices,
     mdiFeatureSearchOutline,
     mdiPlayCircle,
+    mdiQrcode,
     mdiTrashCanOutline,
   } from '@mdi/js';
   import type { Snippet } from 'svelte';
@@ -48,7 +49,8 @@
 
   const { children, data }: Props = $props();
 
-  const { user, userPreferences, userStatistics, userSessions } = $derived(data);
+  const { user, userPreferences, userStatistics, userSessions, headfwdStatus } = $derived(data);
+  const headfwdDevices = $derived(headfwdStatus?.devices ?? []);
   const TiB = 1024 ** 4;
   const usage = $derived(user.quotaUsageInBytes ?? 0);
   let [statsUsage, statsUsageUnit] = $derived(getBytesWithUnit(usage, usage > TiB ? 2 : 0));
@@ -210,6 +212,32 @@
             {:else}
               <span class="text-dark">{$t('no_devices')}</span>
             {/each}
+          </Stack>
+        </AdminCard>
+
+        <AdminCard icon={mdiQrcode} title={$t('headfwd_devices')}>
+          <Stack gap={3}>
+            {#if headfwdDevices.length > 0}
+              {#each headfwdDevices as device (device.deviceId)}
+                <div class="rounded-lg border border-immich-dark-gray/10 dark:border-immich-dark-gray/40 p-3">
+                  <Text class="font-medium">{device.deviceName ?? device.deviceId}</Text>
+                  {#if device.deviceOS || device.deviceType}
+                    <Text size="small" color="muted">
+                      {[device.deviceOS, device.deviceType].filter(Boolean).join(' • ')}
+                    </Text>
+                  {/if}
+                  {#if device.lastSeenAt}
+                    <Text size="small" color="muted">
+                      {$t('last_seen')}: {createDateFormatter(editedLocale).formatDateTime(new Date(device.lastSeenAt))}
+                    </Text>
+                  {/if}
+                </div>
+              {/each}
+            {:else if headfwdStatus?.pendingEnrollment}
+              <Text size="small" color="muted">{$t('waiting_for_device')}</Text>
+            {:else}
+              <Text size="small" color="muted">{$t('no_devices')}</Text>
+            {/if}
           </Stack>
         </AdminCard>
       </div>

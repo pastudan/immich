@@ -323,6 +323,7 @@ export enum UserMetadataKey {
   Preferences = 'preferences',
   License = 'license',
   Onboarding = 'onboarding',
+  Headfwd = 'headfwd',
 }
 
 export enum AssetMetadataKey {

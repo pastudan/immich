@@ -2,7 +2,13 @@ import { UUID_REGEX } from '$lib/constants';
 import { Route } from '$lib/route';
 import { authenticate, requestServerInfo } from '$lib/utils/auth';
 import { getFormatter } from '$lib/utils/i18n';
-import { getUserPreferencesAdmin, getUserSessionsAdmin, getUserStatisticsAdmin, searchUsersAdmin } from '@immich/sdk';
+import {
+  getUserHeadfwdAdmin,
+  getUserPreferencesAdmin,
+  getUserSessionsAdmin,
+  getUserStatisticsAdmin,
+  searchUsersAdmin,
+} from '@immich/sdk';
 import { redirect } from '@sveltejs/kit';
 import type { LayoutLoad } from './$types';
 
@@ -19,10 +25,11 @@ export const load = (async ({ params, url }) => {
     redirect(307, Route.users());
   }
 
-  const [userPreferences, userStatistics, userSessions] = await Promise.all([
+  const [userPreferences, userStatistics, userSessions, headfwdStatus] = await Promise.all([
     getUserPreferencesAdmin({ id: user.id }),
     getUserStatisticsAdmin({ id: user.id }),
     getUserSessionsAdmin({ id: user.id }),
+    getUserHeadfwdAdmin({ id: user.id }).catch(() => null),
   ]);
 
   const $t = await getFormatter();
@@ -32,6 +39,7 @@ export const load = (async ({ params, url }) => {
     userPreferences,
     userStatistics,
     userSessions,
+    headfwdStatus,
     meta: {
       title: $t('admin.user_details'),
     },

@@ -5,7 +5,7 @@ import { DateTime } from 'luxon';
 import { InjectKysely } from 'nestjs-kysely';
 import { columns } from 'src/database';
 import { DummyValue, GenerateSql } from 'src/decorators';
-import { AssetType, AssetVisibility, UserStatus } from 'src/enum';
+import { AssetType, AssetVisibility, UserMetadataKey, UserStatus } from 'src/enum';
 import { DB } from 'src/schema';
 import { UserTable } from 'src/schema/tables/user.table';
 import { UserMetadata, UserMetadataItem } from 'src/types';
@@ -63,6 +63,17 @@ export class UserRepository {
       .select(['key', 'value'])
       .where('user_metadata.userId', '=', userId)
       .execute() as Promise<UserMetadataItem[]>;
+  }
+
+  @GenerateSql({ params: [DummyValue.STRING] })
+  getByHeadfwdTokenHash(tokenHash: string) {
+    return this.db
+      .selectFrom('user_metadata')
+      .innerJoin('user', (join) => join.onRef('user.id', '=', 'user_metadata.userId').on('user.deletedAt', 'is', null))
+      .select(['user_metadata.userId'])
+      .where('user_metadata.key', '=', UserMetadataKey.Headfwd)
+      .where(sql`user_metadata.value->'pendingEnrollment'->>'tokenHash'`, '=', tokenHash)
+      .executeTakeFirst();
   }
 
   @GenerateSql()

@@ -424,6 +424,13 @@ class LoginForm extends HookConsumerWidget {
                   variant: ImmichVariant.ghost,
                   onPressed: () => context.pushRoute(const SettingsRoute()),
                 ),
+                if (Platform.isIOS)
+                  ImmichTextButton(
+                    labelText: 'scan_qr'.t(context: context),
+                    icon: Icons.qr_code_scanner,
+                    variant: ImmichVariant.ghost,
+                    onPressed: () => context.pushRoute(const HeadfwdEnrollRoute()),
+                  ),
               ],
             ),
           )
@@ -490,6 +497,13 @@ class LoginForm extends HookConsumerWidget {
                   variant: ImmichVariant.ghost,
                   onPressed: () => serverEndpoint.value = null,
                 ),
+                if (Platform.isIOS)
+                  ImmichTextButton(
+                    labelText: 'scan_qr'.t(context: context),
+                    icon: Icons.qr_code_scanner,
+                    variant: ImmichVariant.ghost,
+                    onPressed: () => context.pushRoute(const HeadfwdEnrollRoute()),
+                  ),
               ],
             ),
           );

@@ -561,8 +561,30 @@ export type UserMetadataItem<T extends keyof UserMetadata = UserMetadataKey> = {
   value: UserMetadata[T];
 };
 
+export type HeadfwdDeviceBinding = {
+  deviceId?: string;
+  deviceName?: string;
+  deviceOS?: string;
+  deviceType?: string;
+  appVersion?: string;
+  lastSeenAt: string;
+};
+
+export type HeadfwdPendingEnrollment = {
+  tokenHash: string;
+  expiresAt: string;
+  preauthKey: string;
+  loginServer: string;
+};
+
+export type HeadfwdMetadata = {
+  devices: HeadfwdDeviceBinding[];
+  pendingEnrollment?: HeadfwdPendingEnrollment;
+};
+
 export interface UserMetadata extends Record<UserMetadataKey, Record<string, any>> {
   [UserMetadataKey.Preferences]: DeepPartial<UserPreferences>;
   [UserMetadataKey.License]: { licenseKey: string; activationKey: string; activatedAt: string };
   [UserMetadataKey.Onboarding]: { isOnboarded: boolean };
+  [UserMetadataKey.Headfwd]: HeadfwdMetadata;
 }

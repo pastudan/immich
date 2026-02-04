@@ -15052,6 +15052,186 @@
         "x-immich-permission": "workflow.update",
         "x-immich-state": "Alpha"
       }
+    },
+    "/admin/users/{id}/headfwd/enroll": {
+      "post": {
+        "description": "Create a headfwd enrollment QR payload for a user.",
+        "operationId": "enrollHeadfwdAdmin",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeadfwdEnrollDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadfwdEnrollResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Create headfwd enrollment",
+        "tags": [
+          "Users (admin)"
+        ],
+        "x-immich-admin-only": true,
+        "x-immich-history": [
+          {
+            "version": "v1",
+            "state": "Added"
+          },
+          {
+            "version": "v1",
+            "state": "Beta"
+          },
+          {
+            "version": "v2",
+            "state": "Stable"
+          }
+        ],
+        "x-immich-permission": "adminUser.update",
+        "x-immich-state": "Stable"
+      }
+    },
+    "/admin/users/{id}/headfwd": {
+      "get": {
+        "description": "Retrieve headfwd enrollment status for a user.",
+        "operationId": "getHeadfwdStatusAdmin",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadfwdStatusResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Retrieve headfwd status",
+        "tags": [
+          "Users (admin)"
+        ],
+        "x-immich-admin-only": true,
+        "x-immich-history": [
+          {
+            "version": "v1",
+            "state": "Added"
+          },
+          {
+            "version": "v1",
+            "state": "Beta"
+          },
+          {
+            "version": "v2",
+            "state": "Stable"
+          }
+        ],
+        "x-immich-permission": "adminUser.read",
+        "x-immich-state": "Stable"
+      }
+    },
+    "/headfwd/claim": {
+      "post": {
+        "description": "Claim a headfwd enrollment token and create an Immich session.",
+        "operationId": "claimHeadfwd",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeadfwdClaimDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadfwdClaimResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Claim headfwd enrollment",
+        "tags": [
+          "Authentication"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v1",
+            "state": "Added"
+          },
+          {
+            "version": "v1",
+            "state": "Beta"
+          },
+          {
+            "version": "v2",
+            "state": "Stable"
+          }
+        ],
+        "x-immich-state": "Stable"
+      }
     }
   },
   "info": {
@@ -25842,6 +26022,190 @@
           }
         },
         "type": "object"
+      },
+      "HeadfwdEnrollDto": {
+        "type": "object",
+        "properties": {
+          "deviceName": {
+            "description": "Device name",
+            "type": "string"
+          }
+        }
+      },
+      "HeadfwdEnrollResponseDto": {
+        "type": "object",
+        "required": [
+          "userId",
+          "qrPayload",
+          "expiresAt",
+          "loginServer"
+        ],
+        "properties": {
+          "userId": {
+            "description": "User ID",
+            "type": "string"
+          },
+          "qrPayload": {
+            "description": "QR payload",
+            "type": "string"
+          },
+          "expiresAt": {
+            "description": "Enrollment expiration",
+            "type": "string",
+            "format": "date-time"
+          },
+          "loginServer": {
+            "description": "Headscale login server URL",
+            "type": "string"
+          }
+        }
+      },
+      "HeadfwdDeviceDto": {
+        "type": "object",
+        "required": [
+          "lastSeenAt"
+        ],
+        "properties": {
+          "deviceId": {
+            "description": "Headscale device ID",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": "Device name",
+            "type": "string"
+          },
+          "deviceOS": {
+            "description": "Device OS",
+            "type": "string"
+          },
+          "deviceType": {
+            "description": "Device type",
+            "type": "string"
+          },
+          "appVersion": {
+            "description": "App version",
+            "type": "string"
+          },
+          "lastSeenAt": {
+            "description": "Last seen",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HeadfwdPendingEnrollmentDto": {
+        "type": "object",
+        "required": [
+          "expiresAt"
+        ],
+        "properties": {
+          "expiresAt": {
+            "description": "Enrollment expiration",
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HeadfwdStatusResponseDto": {
+        "type": "object",
+        "required": [
+          "devices"
+        ],
+        "properties": {
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeadfwdDeviceDto"
+            }
+          },
+          "pendingEnrollment": {
+            "$ref": "#/components/schemas/HeadfwdPendingEnrollmentDto"
+          }
+        }
+      },
+      "HeadfwdClaimDeviceDto": {
+        "type": "object",
+        "required": [
+          "deviceName",
+          "deviceOS",
+          "deviceType"
+        ],
+        "properties": {
+          "deviceId": {
+            "description": "Headscale device ID",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": "Device name",
+            "type": "string"
+          },
+          "deviceOS": {
+            "description": "Device OS",
+            "type": "string"
+          },
+          "deviceType": {
+            "description": "Device type",
+            "type": "string"
+          },
+          "appVersion": {
+            "description": "App version",
+            "type": "string"
+          }
+        }
+      },
+      "HeadfwdClaimDto": {
+        "type": "object",
+        "required": [
+          "enrollToken",
+          "device"
+        ],
+        "properties": {
+          "enrollToken": {
+            "description": "Enrollment token",
+            "type": "string"
+          },
+          "device": {
+            "$ref": "#/components/schemas/HeadfwdClaimDeviceDto"
+          }
+        }
+      },
+      "HeadfwdClaimUserDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "description": "User ID",
+            "type": "string"
+          },
+          "email": {
+            "description": "User email",
+            "type": "string"
+          },
+          "name": {
+            "description": "User name",
+            "type": "string"
+          }
+        }
+      },
+      "HeadfwdClaimResponseDto": {
+        "type": "object",
+        "required": [
+          "accessToken",
+          "user"
+        ],
+        "properties": {
+          "accessToken": {
+            "description": "Access token",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/HeadfwdClaimUserDto"
+          }
+        }
       }
     }
   }

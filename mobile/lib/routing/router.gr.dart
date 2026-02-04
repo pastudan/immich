@@ -1986,6 +1986,22 @@ class LoginRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [HeadfwdEnrollPage]
+class HeadfwdEnrollRoute extends PageRouteInfo<void> {
+  const HeadfwdEnrollRoute({List<PageRouteInfo>? children})
+    : super(HeadfwdEnrollRoute.name, initialChildren: children);
+
+  static const String name = 'HeadfwdEnrollRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const HeadfwdEnrollPage();
+    },
+  );
+}
+
+/// generated route for
 /// [MainTimelinePage]
 class MainTimelineRoute extends PageRouteInfo<void> {
   const MainTimelineRoute({List<PageRouteInfo>? children})

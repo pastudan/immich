@@ -2,6 +2,7 @@ import { goto } from '$app/navigation';
 import { eventManager } from '$lib/managers/event-manager.svelte';
 import { serverConfigManager } from '$lib/managers/server-config-manager.svelte';
 import PasswordResetSuccessModal from '$lib/modals/PasswordResetSuccessModal.svelte';
+import HeadfwdEnrollModal from '$lib/modals/HeadfwdEnrollModal.svelte';
 import UserDeleteConfirmModal from '$lib/modals/UserDeleteConfirmModal.svelte';
 import UserRestoreConfirmModal from '$lib/modals/UserRestoreConfirmModal.svelte';
 import { Route } from '$lib/route';
@@ -28,6 +29,7 @@ import {
   mdiLockSmart,
   mdiPencilOutline,
   mdiPlusBoxOutline,
+  mdiQrcode,
   mdiTrashCanOutline,
 } from '@mdi/js';
 import { DateTime } from 'luxon';
@@ -43,7 +45,14 @@ export const getUserAdminsActions = ($t: MessageFormatter) => {
     shortcuts: { shift: true, key: 'n' },
   };
 
-  return { Create };
+  const AddViaQr: ActionItem = {
+    title: $t('add_via_qr'),
+    type: $t('command'),
+    icon: mdiQrcode,
+    onAction: () => modalManager.show(HeadfwdEnrollModal, {}),
+  };
+
+  return { Create, AddViaQr };
 };
 
 export const getUserAdminActions = ($t: MessageFormatter, user: UserAdminResponseDto) => {

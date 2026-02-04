@@ -47,7 +47,7 @@
     users = users.filter(({ id }) => id !== userId);
   };
 
-  const { Create } = $derived(getUserAdminsActions($t));
+  const { Create, AddViaQr } = $derived(getUserAdminsActions($t));
 
   const getActionsForUser = (user: UserAdminResponseDto) => {
     const { Detail, Update, Delete, ResetPassword, ResetPinCode } = getUserAdminActions($t, user);
@@ -70,9 +70,9 @@
   {onUserAdminDeleted}
 />
 
-<CommandPaletteDefaultProvider name={$t('users')} actions={[Create]} />
+<CommandPaletteDefaultProvider name={$t('users')} actions={[Create, AddViaQr]} />
 
-<AdminPageLayout breadcrumbs={[{ title: data.meta.title }]} actions={[Create]}>
+<AdminPageLayout breadcrumbs={[{ title: data.meta.title }]} actions={[Create, AddViaQr]}>
   <Container center size="large">
     <Table class="mt-4" striped spacing="small" size="small">
       <TableHeader>
